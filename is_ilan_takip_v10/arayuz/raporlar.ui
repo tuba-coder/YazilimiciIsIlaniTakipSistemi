@@ -1,0 +1,705 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ui version="4.0">
+ <class>RaporSayfasi</class>
+ <widget class="QWidget" name="RaporSayfasi">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1160</width>
+    <height>820</height>
+   </rect>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">
+* { font-family: "Segoe UI", "Inter", Arial; font-size: 13px; color: #fff3f5; outline: none; }
+QWidget#govde { background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+    stop:0 #3b0d1b, stop:0.55 #641e33, stop:1 #2d0a16); }
+QScrollArea, QScrollArea &gt; QWidget &gt; QWidget, QStackedWidget { background: transparent; border: none; }
+QDialog, QMessageBox, QMenu { background: #3a0e1c; }
+QMenu { border: 1px solid #7a3046; padding: 4px; }
+QMenu::item { padding: 7px 22px; border-radius: 6px; }
+QMenu::item:selected { background: #8b2f4b; }
+QToolTip { background: #3a0e1c; color: #fff3f5; border: 1px solid #7a3046; padding: 5px; }
+
+QFrame#kenar { background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #4a1424, stop:1 #2a0914);
+    border-right: 1px solid rgba(255,190,205,40); }
+QLabel { background: transparent; }
+QLabel#logo { font-size: 17px; font-weight: 700; }
+QPushButton[tur="menu"] { background: transparent; border: 1px solid transparent; border-radius: 11px;
+    padding: 12px 14px; text-align: left; font-size: 14px; }
+QPushButton[tur="menu"]:hover { background: rgba(255,255,255,20); }
+QPushButton[tur="menu"]:checked { background: rgba(224,86,125,150); border-color: rgba(255,190,205,110);
+    font-weight: 600; }
+
+QLabel[tur="baslik"] { font-size: 26px; font-weight: 700; }
+QLabel[tur="soluk"] { color: #dcb6c0; }
+QLabel[tur="kartBaslik"] { font-size: 15px; font-weight: 700; }
+QLabel[tur="sayi"] { font-size: 32px; font-weight: 700; }
+QFrame[tur="kart"] { background: rgba(255,255,255,20); border: 1px solid rgba(255,190,205,60);
+    border-radius: 16px; }
+
+QPushButton { background: rgba(255,255,255,24); border: 1px solid rgba(255,190,205,75);
+    border-radius: 10px; padding: 8px 14px; font-weight: 600; }
+QPushButton:hover { background: rgba(255,255,255,48); }
+QPushButton:disabled { color: #9c7a84; }
+QPushButton[tur="ana"] { background: #c9446a; border-color: #ee8cab; }
+QPushButton[tur="ana"]:hover { background: #dc5a80; }
+QPushButton[tur="ana"]:disabled { background: #7a3a4c; }
+QPushButton[tur="tehlike"] { color: #ff9aa6; }
+QPushButton[tur="link"] { background: transparent; border: none; padding: 2px; color: #dcb6c0; }
+QPushButton[tur="link"]:hover { color: white; }
+QPushButton[tur="sekme"] { padding: 9px 20px; }
+QPushButton[tur="sekme"]:checked { background: #c9446a; border-color: #ee8cab; }
+
+QLineEdit, QComboBox, QDateEdit, QDateTimeEdit, QTextEdit, QPlainTextEdit { background: rgba(20,2,8,110);
+    border: 1px solid rgba(255,190,205,70); border-radius: 9px; padding: 7px 10px;
+    selection-background-color: #c9446a; }
+QLineEdit:focus, QComboBox:focus, QDateEdit:focus, QDateTimeEdit:focus, QTextEdit:focus {
+    border: 1px solid #e0668c; }
+QDateEdit:disabled, QDateTimeEdit:disabled { color: #8d6b74; }
+QComboBox QAbstractItemView { background: #3a0e1c; selection-background-color: #8b2f4b; }
+QCalendarWidget QWidget { background: #3a0e1c; alternate-background-color: #4d1627; }
+QCalendarWidget QAbstractItemView { selection-background-color: #c9446a; }
+
+QTableWidget { background: transparent; border: none; selection-background-color: transparent; }
+QHeaderView { background: transparent; border: none; }
+QHeaderView::section { background: transparent; color: #dcb6c0; border: none;
+    border-bottom: 1px solid rgba(255,190,205,50); padding: 7px 8px; font-weight: 600; }
+QScrollBar:vertical { background: transparent; width: 8px; }
+QScrollBar::handle:vertical { background: rgba(255,190,205,80); border-radius: 4px; min-height: 30px; }
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical,
+QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical { height: 0; background: none; }
+QProgressBar { background: rgba(255,255,255,30); border: none; border-radius: 5px;
+    min-height: 10px; max-height: 10px; }
+QStatusBar { background: #2a0914; color: #dcb6c0; }
+
+QWidget#RaporSayfasi { background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #3b0d1b, stop:0.55 #641e33, stop:1 #2d0a16); }
+QStackedWidget &gt; QWidget { background: transparent; }</string>
+  </property>
+  <layout class="QVBoxLayout" name="dis">
+   <property name="leftMargin">
+    <number>0</number>
+   </property>
+   <property name="topMargin">
+    <number>0</number>
+   </property>
+   <property name="rightMargin">
+    <number>0</number>
+   </property>
+   <property name="bottomMargin">
+    <number>0</number>
+   </property>
+   <item>
+    <widget class="QScrollArea" name="kaydirma">
+     <property name="widgetResizable">
+      <bool>true</bool>
+     </property>
+     <widget class="QWidget" name="sayfa_icerik">
+      <layout class="QVBoxLayout" name="icerik">
+       <property name="leftMargin">
+        <number>22</number>
+       </property>
+       <property name="topMargin">
+        <number>18</number>
+       </property>
+       <property name="rightMargin">
+        <number>22</number>
+       </property>
+       <property name="bottomMargin">
+        <number>18</number>
+       </property>
+       <property name="spacing">
+        <number>14</number>
+       </property>
+       <item>
+        <layout class="QHBoxLayout" name="ust">
+         <property name="spacing">
+          <number>10</number>
+         </property>
+         <item>
+          <layout class="QVBoxLayout" name="dikey_baslik">
+           <item>
+            <widget class="QLabel" name="lbl_baslik">
+             <property name="tur" stdset="0">
+              <string notr="true">baslik</string>
+             </property>
+             <property name="text">
+              <string>Raporlar</string>
+             </property>
+             <property name="textFormat">
+              <enum>Qt::PlainText</enum>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="lbl_altbaslik">
+             <property name="tur" stdset="0">
+              <string notr="true">soluk</string>
+             </property>
+             <property name="text">
+              <string>Başvuru sürecini verilerle değerlendir</string>
+             </property>
+             <property name="textFormat">
+              <enum>Qt::PlainText</enum>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <spacer name="bosluk_1">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btn_csv">
+           <property name="tur" stdset="0">
+            <string notr="true">ana</string>
+           </property>
+           <property name="text">
+            <string>CSV Raporu Al</string>
+           </property>
+           <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="yatay_ozet_kartlari">
+         <property name="spacing">
+          <number>14</number>
+         </property>
+         <item>
+          <widget class="QFrame" name="kart_basvuru">
+           <property name="tur" stdset="0">
+            <string notr="true">kart</string>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>150</height>
+            </size>
+           </property>
+           <property name="maximumSize">
+            <size>
+             <width>16777215</width>
+             <height>150</height>
+            </size>
+           </property>
+           <layout class="QVBoxLayout" name="dikey_kart_basvuru">
+            <property name="leftMargin">
+             <number>16</number>
+            </property>
+            <property name="topMargin">
+             <number>14</number>
+            </property>
+            <property name="rightMargin">
+             <number>16</number>
+            </property>
+            <property name="bottomMargin">
+             <number>14</number>
+            </property>
+            <property name="spacing">
+             <number>9</number>
+            </property>
+            <item>
+             <layout class="QHBoxLayout" name="yatay_simge_basvuru" stretch="0,1">
+              <item>
+               <widget class="QLabel" name="simge_basvuru">
+                <property name="maximumSize">
+                 <size>
+                  <width>34</width>
+                  <height>34</height>
+                 </size>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="lbl_basvuru_sayisi">
+                <property name="text">
+                 <string>Başvuru Sayısı</string>
+                </property>
+                <property name="textFormat">
+                 <enum>Qt::PlainText</enum>
+                </property>
+                <property name="wordWrap">
+                 <bool>true</bool>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <spacer name="bosluk_2">
+              <property name="orientation">
+               <enum>Qt::Vertical</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>40</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="QLabel" name="sayi_basvuru">
+              <property name="tur" stdset="0">
+               <string notr="true">sayi</string>
+              </property>
+              <property name="text">
+               <string>0</string>
+              </property>
+              <property name="textFormat">
+               <enum>Qt::PlainText</enum>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignCenter</set>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="alt_basvuru">
+              <property name="tur" stdset="0">
+               <string notr="true">soluk</string>
+              </property>
+              <property name="text">
+               <string />
+              </property>
+              <property name="textFormat">
+               <enum>Qt::PlainText</enum>
+              </property>
+              <property name="wordWrap">
+               <bool>true</bool>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignCenter</set>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="bosluk_3">
+              <property name="orientation">
+               <enum>Qt::Vertical</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>40</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <widget class="QFrame" name="kart_mulakat">
+           <property name="tur" stdset="0">
+            <string notr="true">kart</string>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>150</height>
+            </size>
+           </property>
+           <property name="maximumSize">
+            <size>
+             <width>16777215</width>
+             <height>150</height>
+            </size>
+           </property>
+           <layout class="QVBoxLayout" name="dikey_kart_mulakat">
+            <property name="leftMargin">
+             <number>16</number>
+            </property>
+            <property name="topMargin">
+             <number>14</number>
+            </property>
+            <property name="rightMargin">
+             <number>16</number>
+            </property>
+            <property name="bottomMargin">
+             <number>14</number>
+            </property>
+            <property name="spacing">
+             <number>9</number>
+            </property>
+            <item>
+             <layout class="QHBoxLayout" name="yatay_simge_mulakat" stretch="0,1">
+              <item>
+               <widget class="QLabel" name="simge_mulakat">
+                <property name="maximumSize">
+                 <size>
+                  <width>34</width>
+                  <height>34</height>
+                 </size>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="lbl_basvuru_mulakat">
+                <property name="text">
+                 <string>Başvuru → Mülakat</string>
+                </property>
+                <property name="textFormat">
+                 <enum>Qt::PlainText</enum>
+                </property>
+                <property name="wordWrap">
+                 <bool>true</bool>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <spacer name="bosluk_4">
+              <property name="orientation">
+               <enum>Qt::Vertical</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>40</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="QLabel" name="sayi_mulakat">
+              <property name="tur" stdset="0">
+               <string notr="true">sayi</string>
+              </property>
+              <property name="text">
+               <string>0</string>
+              </property>
+              <property name="textFormat">
+               <enum>Qt::PlainText</enum>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignCenter</set>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="alt_mulakat">
+              <property name="tur" stdset="0">
+               <string notr="true">soluk</string>
+              </property>
+              <property name="text">
+               <string />
+              </property>
+              <property name="textFormat">
+               <enum>Qt::PlainText</enum>
+              </property>
+              <property name="wordWrap">
+               <bool>true</bool>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignCenter</set>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="bosluk_5">
+              <property name="orientation">
+               <enum>Qt::Vertical</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>40</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <widget class="QFrame" name="kart_teklif">
+           <property name="tur" stdset="0">
+            <string notr="true">kart</string>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>150</height>
+            </size>
+           </property>
+           <property name="maximumSize">
+            <size>
+             <width>16777215</width>
+             <height>150</height>
+            </size>
+           </property>
+           <layout class="QVBoxLayout" name="dikey_kart_teklif">
+            <property name="leftMargin">
+             <number>16</number>
+            </property>
+            <property name="topMargin">
+             <number>14</number>
+            </property>
+            <property name="rightMargin">
+             <number>16</number>
+            </property>
+            <property name="bottomMargin">
+             <number>14</number>
+            </property>
+            <property name="spacing">
+             <number>9</number>
+            </property>
+            <item>
+             <layout class="QHBoxLayout" name="yatay_simge_teklif" stretch="0,1">
+              <item>
+               <widget class="QLabel" name="simge_teklif">
+                <property name="maximumSize">
+                 <size>
+                  <width>34</width>
+                  <height>34</height>
+                 </size>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="lbl_mulakat_teklif">
+                <property name="text">
+                 <string>Mülakat → Teklif</string>
+                </property>
+                <property name="textFormat">
+                 <enum>Qt::PlainText</enum>
+                </property>
+                <property name="wordWrap">
+                 <bool>true</bool>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <spacer name="bosluk_6">
+              <property name="orientation">
+               <enum>Qt::Vertical</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>40</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="QLabel" name="sayi_teklif">
+              <property name="tur" stdset="0">
+               <string notr="true">sayi</string>
+              </property>
+              <property name="text">
+               <string>0</string>
+              </property>
+              <property name="textFormat">
+               <enum>Qt::PlainText</enum>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignCenter</set>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="alt_teklif">
+              <property name="tur" stdset="0">
+               <string notr="true">soluk</string>
+              </property>
+              <property name="text">
+               <string />
+              </property>
+              <property name="textFormat">
+               <enum>Qt::PlainText</enum>
+              </property>
+              <property name="wordWrap">
+               <bool>true</bool>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignCenter</set>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="bosluk_7">
+              <property name="orientation">
+               <enum>Qt::Vertical</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>40</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="yatay_grafikler" stretch="1,1,1">
+         <property name="spacing">
+          <number>14</number>
+         </property>
+         <item><widget class="QFrame" name="kart_g_durum">
+<property name="tur" stdset="0"><string>kart</string></property>
+<layout class="QVBoxLayout" name="dikey_kart_g_durum">
+<property name="leftMargin">
+             <number>16</number>
+            </property>
+            <property name="topMargin">
+             <number>14</number>
+            </property>
+            <property name="rightMargin">
+             <number>16</number>
+            </property>
+            <property name="bottomMargin">
+             <number>14</number>
+            </property>
+            <property name="spacing">
+             <number>9</number>
+            </property>
+            <item><widget class="QLabel" name="lbl_durum_dagilimi"><property name="text"><string>Başvuru Durumu Dağılımı</string></property><property name="tur" stdset="0"><string>kartBaslik</string></property></widget></item>
+<item><widget class="HalkaGrafik" name="g_durum" native="true"><property name="sizePolicy"><sizepolicy hsizetype="Expanding" vsizetype="Expanding"><horstretch>0</horstretch><verstretch>1</verstretch></sizepolicy></property></widget></item>
+</layout></widget></item><item>
+          <widget class="QFrame" name="kart_g_hafta">
+           <property name="tur" stdset="0">
+            <string notr="true">kart</string>
+           </property>
+           <layout class="QVBoxLayout" name="dikey_kart_g_hafta">
+            <property name="leftMargin">
+             <number>16</number>
+            </property>
+            <property name="topMargin">
+             <number>14</number>
+            </property>
+            <property name="rightMargin">
+             <number>16</number>
+            </property>
+            <property name="bottomMargin">
+             <number>14</number>
+            </property>
+            <property name="spacing">
+             <number>9</number>
+            </property>
+            <item>
+               <widget class="QLabel" name="lbl_son_6_haftada">
+                <property name="tur" stdset="0">
+                 <string notr="true">kartBaslik</string>
+                </property>
+                <property name="text">
+                 <string>Son 6 Haftada Başvurular</string>
+                </property>
+                <property name="textFormat">
+                 <enum>Qt::PlainText</enum>
+                </property>
+               </widget>
+              </item>
+              <item>
+             <widget class="CubukGrafik" name="g_hafta">
+              <property name="minimumSize">
+               <size>
+                <width>220</width>
+                <height>230</height>
+               </size>
+              </property>
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <widget class="QFrame" name="kart_g_tek">
+           <property name="tur" stdset="0">
+            <string notr="true">kart</string>
+           </property>
+           <layout class="QVBoxLayout" name="dikey_kart_g_tek">
+            <property name="leftMargin">
+             <number>16</number>
+            </property>
+            <property name="topMargin">
+             <number>14</number>
+            </property>
+            <property name="rightMargin">
+             <number>16</number>
+            </property>
+            <property name="bottomMargin">
+             <number>14</number>
+            </property>
+            <property name="spacing">
+             <number>9</number>
+            </property>
+            <item>
+               <widget class="QLabel" name="lbl_en_cok_istenen">
+                <property name="tur" stdset="0">
+                 <string notr="true">kartBaslik</string>
+                </property>
+                <property name="text">
+                 <string>En Çok İstenen Teknolojiler</string>
+                </property>
+                <property name="textFormat">
+                 <enum>Qt::PlainText</enum>
+                </property>
+               </widget>
+              </item>
+              <item>
+             <widget class="CubukGrafik" name="g_tek">
+              <property name="minimumSize">
+               <size>
+                <width>220</width>
+                <height>230</height>
+               </size>
+              </property>
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>CubukGrafik</class>
+   <extends>QWidget</extends>
+   <header>sayfa_rapor</header>
+  </customwidget>
+ <customwidget><class>HalkaGrafik</class><extends>QWidget</extends><header>widgets</header></customwidget></customwidgets>
+ <resources />
+ <connections />
+</ui>

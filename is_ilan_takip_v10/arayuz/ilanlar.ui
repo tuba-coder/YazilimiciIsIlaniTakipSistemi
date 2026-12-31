@@ -1,0 +1,1232 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ui version="4.0">
+ <class>IlanSayfasi</class>
+ <widget class="QWidget" name="IlanSayfasi">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1160</width>
+    <height>820</height>
+   </rect>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">
+* { font-family: "Segoe UI", "Inter", Arial; font-size: 13px; color: #fff3f5; outline: none; }
+QWidget#govde { background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+    stop:0 #3b0d1b, stop:0.55 #641e33, stop:1 #2d0a16); }
+QScrollArea, QScrollArea &gt; QWidget &gt; QWidget, QStackedWidget { background: transparent; border: none; }
+QDialog, QMessageBox, QMenu { background: #3a0e1c; }
+QMenu { border: 1px solid #7a3046; padding: 4px; }
+QMenu::item { padding: 7px 22px; border-radius: 6px; }
+QMenu::item:selected { background: #8b2f4b; }
+QToolTip { background: #3a0e1c; color: #fff3f5; border: 1px solid #7a3046; padding: 5px; }
+
+QFrame#kenar { background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #4a1424, stop:1 #2a0914);
+    border-right: 1px solid rgba(255,190,205,40); }
+QLabel { background: transparent; }
+QLabel#logo { font-size: 17px; font-weight: 700; }
+QPushButton[tur="menu"] { background: transparent; border: 1px solid transparent; border-radius: 11px;
+    padding: 12px 14px; text-align: left; font-size: 14px; }
+QPushButton[tur="menu"]:hover { background: rgba(255,255,255,20); }
+QPushButton[tur="menu"]:checked { background: rgba(224,86,125,150); border-color: rgba(255,190,205,110);
+    font-weight: 600; }
+
+QLabel[tur="baslik"] { font-size: 26px; font-weight: 700; }
+QLabel[tur="soluk"] { color: #dcb6c0; }
+QLabel[tur="kartBaslik"] { font-size: 15px; font-weight: 700; }
+QLabel[tur="sayi"] { font-size: 32px; font-weight: 700; }
+QFrame[tur="kart"] { background: rgba(255,255,255,20); border: 1px solid rgba(255,190,205,60);
+    border-radius: 16px; }
+
+QPushButton { background: rgba(255,255,255,24); border: 1px solid rgba(255,190,205,75);
+    border-radius: 10px; padding: 8px 14px; font-weight: 600; }
+QPushButton:hover { background: rgba(255,255,255,48); }
+QPushButton:disabled { color: #9c7a84; }
+QPushButton[tur="ana"] { background: #c9446a; border-color: #ee8cab; }
+QPushButton[tur="ana"]:hover { background: #dc5a80; }
+QPushButton[tur="ana"]:disabled { background: #7a3a4c; }
+QPushButton[tur="tehlike"] { color: #ff9aa6; }
+QPushButton[tur="link"] { background: transparent; border: none; padding: 2px; color: #dcb6c0; }
+QPushButton[tur="link"]:hover { color: white; }
+QPushButton[tur="sekme"] { padding: 9px 20px; }
+QPushButton[tur="sekme"]:checked { background: #c9446a; border-color: #ee8cab; }
+
+QLineEdit, QComboBox, QDateEdit, QDateTimeEdit, QTextEdit, QPlainTextEdit { background: rgba(20,2,8,110);
+    border: 1px solid rgba(255,190,205,70); border-radius: 9px; padding: 7px 10px;
+    selection-background-color: #c9446a; }
+QLineEdit:focus, QComboBox:focus, QDateEdit:focus, QDateTimeEdit:focus, QTextEdit:focus {
+    border: 1px solid #e0668c; }
+QDateEdit:disabled, QDateTimeEdit:disabled { color: #8d6b74; }
+QComboBox QAbstractItemView { background: #3a0e1c; selection-background-color: #8b2f4b; }
+QCalendarWidget QWidget { background: #3a0e1c; alternate-background-color: #4d1627; }
+QCalendarWidget QAbstractItemView { selection-background-color: #c9446a; }
+
+QTableWidget { background: transparent; border: none; selection-background-color: transparent; }
+QHeaderView { background: transparent; border: none; }
+QHeaderView::section { background: transparent; color: #dcb6c0; border: none;
+    border-bottom: 1px solid rgba(255,190,205,50); padding: 7px 8px; font-weight: 600; }
+QScrollBar:vertical { background: transparent; width: 8px; }
+QScrollBar::handle:vertical { background: rgba(255,190,205,80); border-radius: 4px; min-height: 30px; }
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical,
+QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical { height: 0; background: none; }
+QProgressBar { background: rgba(255,255,255,30); border: none; border-radius: 5px;
+    min-height: 10px; max-height: 10px; }
+QStatusBar { background: #2a0914; color: #dcb6c0; }
+
+QWidget#IlanSayfasi { background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #3b0d1b, stop:0.55 #641e33, stop:1 #2d0a16); }
+QStackedWidget &gt; QWidget { background: transparent; }</string>
+  </property>
+  <layout class="QVBoxLayout" name="dis">
+   <property name="leftMargin">
+    <number>0</number>
+   </property>
+   <property name="topMargin">
+    <number>0</number>
+   </property>
+   <property name="rightMargin">
+    <number>0</number>
+   </property>
+   <property name="bottomMargin">
+    <number>0</number>
+   </property>
+   <item>
+    <widget class="QScrollArea" name="kaydirma">
+     <property name="widgetResizable">
+      <bool>true</bool>
+     </property>
+     <widget class="QWidget" name="sayfa_icerik">
+      <layout class="QVBoxLayout" name="icerik">
+       <property name="leftMargin">
+        <number>22</number>
+       </property>
+       <property name="topMargin">
+        <number>18</number>
+       </property>
+       <property name="rightMargin">
+        <number>22</number>
+       </property>
+       <property name="bottomMargin">
+        <number>18</number>
+       </property>
+       <property name="spacing">
+        <number>14</number>
+       </property>
+       <item>
+        <layout class="QHBoxLayout" name="ust">
+         <property name="spacing">
+          <number>10</number>
+         </property>
+         <item>
+          <layout class="QVBoxLayout" name="dikey_baslik">
+           <item>
+            <widget class="QLabel" name="lbl_baslik">
+             <property name="tur" stdset="0">
+              <string notr="true">baslik</string>
+             </property>
+             <property name="text">
+              <string>İlanlar</string>
+             </property>
+             <property name="textFormat">
+              <enum>Qt::PlainText</enum>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="lbl_altbaslik">
+             <property name="tur" stdset="0">
+              <string notr="true">soluk</string>
+             </property>
+             <property name="text">
+              <string>Kayıtlı ilanlarını yönet veya yeni ilan keşfet</string>
+             </property>
+             <property name="textFormat">
+              <enum>Qt::PlainText</enum>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <spacer name="bosluk_1">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QPushButton" name="sekme_kayitli">
+           <property name="tur" stdset="0">
+            <string notr="true">sekme</string>
+           </property>
+           <property name="text">
+            <string>Kayıtlı İlanlarım</string>
+           </property>
+           <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+           </property>
+           <property name="checkable">
+            <bool>true</bool>
+           </property>
+           <property name="autoExclusive">
+            <bool>true</bool>
+           </property>
+           <property name="checked">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="sekme_internet">
+           <property name="tur" stdset="0">
+            <string notr="true">sekme</string>
+           </property>
+           <property name="text">
+            <string>İnternette İlan Bul</string>
+           </property>
+           <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+           </property>
+           <property name="checkable">
+            <bool>true</bool>
+           </property>
+           <property name="autoExclusive">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QStackedWidget" name="sekme_yigini">
+         <widget class="QWidget" name="sayfa_kayitli">
+          <layout class="QHBoxLayout" name="yatay_kartlar" stretch="3,2">
+           <property name="leftMargin">
+            <number>0</number>
+           </property>
+           <property name="topMargin">
+            <number>0</number>
+           </property>
+           <property name="rightMargin">
+            <number>0</number>
+           </property>
+           <property name="bottomMargin">
+            <number>0</number>
+           </property>
+           <property name="spacing">
+            <number>14</number>
+           </property>
+           <item>
+            <widget class="QFrame" name="kart_liste">
+             <property name="tur" stdset="0">
+              <string notr="true">kart</string>
+             </property>
+             <layout class="QVBoxLayout" name="dikey_kart_liste">
+              <property name="leftMargin">
+               <number>16</number>
+              </property>
+              <property name="topMargin">
+               <number>14</number>
+              </property>
+              <property name="rightMargin">
+               <number>16</number>
+              </property>
+              <property name="bottomMargin">
+               <number>14</number>
+              </property>
+              <property name="spacing">
+               <number>9</number>
+              </property>
+              <item>
+                 <widget class="QLabel" name="lbl_kayitli_ilanlar">
+                  <property name="tur" stdset="0">
+                   <string notr="true">kartBaslik</string>
+                  </property>
+                  <property name="text">
+                   <string>Kayıtlı İlanlar</string>
+                  </property>
+                  <property name="textFormat">
+                   <enum>Qt::PlainText</enum>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+               <widget class="QLineEdit" name="ara">
+                <property name="placeholderText">
+                 <string>Şirket, pozisyon, teknoloji veya konum ara…</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <layout class="QHBoxLayout" name="yatay_f_durum" stretch="1,1,1">
+                <item>
+                 <widget class="QComboBox" name="f_durum">
+                  <item>
+                   <property name="text">
+                    <string>Tüm durumlar</string>
+                   </property>
+                  </item>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QComboBox" name="f_model">
+                  <item>
+                   <property name="text">
+                    <string>Tüm modeller</string>
+                   </property>
+                  </item>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QComboBox" name="f_seviye">
+                  <item>
+                   <property name="text">
+                    <string>Tüm seviyeler</string>
+                   </property>
+                  </item>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item>
+               <layout class="QHBoxLayout" name="yatay_f_kaynak" stretch="1,1,1,0">
+                <item>
+                 <widget class="QComboBox" name="f_kaynak">
+                  <item>
+                   <property name="text">
+                    <string>Tüm kaynaklar</string>
+                   </property>
+                  </item>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QComboBox" name="f_uyum">
+                  <item>
+                   <property name="text">
+                    <string>Her uyum</string>
+                   </property>
+                  </item>
+                  <item>
+                   <property name="text">
+                    <string>Uyum ≥ %40</string>
+                   </property>
+                  </item>
+                  <item>
+                   <property name="text">
+                    <string>Uyum ≥ %70</string>
+                   </property>
+                  </item>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QComboBox" name="f_sirala">
+                  <item>
+                   <property name="text">
+                    <string>Sırala: En yeni</string>
+                   </property>
+                  </item>
+                  <item>
+                   <property name="text">
+                    <string>Sırala: Öncelik</string>
+                   </property>
+                  </item>
+                  <item>
+                   <property name="text">
+                    <string>Sırala: Uyum</string>
+                   </property>
+                  </item>
+                  <item>
+                   <property name="text">
+                    <string>Sırala: Son başvuru</string>
+                   </property>
+                  </item>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QPushButton" name="btn_temizle">
+                  <property name="text">
+                   <string>Temizle</string>
+                  </property>
+                  <property name="cursor">
+                   <cursorShape>PointingHandCursor</cursorShape>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item>
+               <widget class="Tablo" name="tablo">
+                <property name="minimumSize">
+                 <size>
+                  <width>0</width>
+                  <height>420</height>
+                 </size>
+                </property>
+                <column>
+                 <property name="text">
+                  <string>Şirket</string>
+                 </property>
+                </column>
+                <column>
+                 <property name="text">
+                  <string>Pozisyon</string>
+                 </property>
+                </column>
+                <column>
+                 <property name="text">
+                  <string>Durum</string>
+                 </property>
+                </column>
+                <column>
+                 <property name="text">
+                  <string>Uyum</string>
+                 </property>
+                </column>
+                <column>
+                 <property name="text">
+                  <string>Son Başv.</string>
+                 </property>
+                </column>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="sayac">
+                <property name="tur" stdset="0">
+                 <string notr="true">soluk</string>
+                </property>
+                <property name="text">
+                 <string />
+                </property>
+                <property name="textFormat">
+                 <enum>Qt::PlainText</enum>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item>
+            <widget class="QFrame" name="kart_form">
+             <property name="tur" stdset="0">
+              <string notr="true">kart</string>
+             </property>
+             <layout class="QVBoxLayout" name="dikey_kart_form">
+              <property name="leftMargin">
+               <number>16</number>
+              </property>
+              <property name="topMargin">
+               <number>14</number>
+              </property>
+              <property name="rightMargin">
+               <number>16</number>
+              </property>
+              <property name="bottomMargin">
+               <number>14</number>
+              </property>
+              <property name="spacing">
+               <number>9</number>
+              </property>
+              <item>
+               <layout class="QHBoxLayout" name="yatay_btn_yeni">
+                <item>
+                 <widget class="QLabel" name="lbl_ilan_ekle_duzenle">
+                  <property name="tur" stdset="0">
+                   <string notr="true">kartBaslik</string>
+                  </property>
+                  <property name="text">
+                   <string>İlan Ekle / Düzenle</string>
+                  </property>
+                  <property name="textFormat">
+                   <enum>Qt::PlainText</enum>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <spacer name="bosluk_2">
+                  <property name="orientation">
+                   <enum>Qt::Horizontal</enum>
+                  </property>
+                  <property name="sizeHint" stdset="0">
+                   <size>
+                    <width>40</width>
+                    <height>20</height>
+                   </size>
+                  </property>
+                 </spacer>
+                </item>
+                <item>
+                 <widget class="QPushButton" name="btn_yeni">
+                  <property name="tur" stdset="0">
+                   <string notr="true">link</string>
+                  </property>
+                  <property name="text">
+                   <string>+ Yeni</string>
+                  </property>
+                  <property name="cursor">
+                   <cursorShape>PointingHandCursor</cursorShape>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item>
+               <layout class="QVBoxLayout" name="dikey_pozisyon">
+                <property name="spacing">
+                 <number>4</number>
+                </property>
+                <item>
+                 <widget class="QLabel" name="lbl_pozisyon">
+                  <property name="tur" stdset="0">
+                   <string notr="true">soluk</string>
+                  </property>
+                  <property name="text">
+                   <string>Pozisyon *</string>
+                  </property>
+                  <property name="textFormat">
+                   <enum>Qt::PlainText</enum>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QLineEdit" name="pozisyon" />
+                </item>
+               </layout>
+              </item>
+              <item>
+               <layout class="QVBoxLayout" name="dikey_sirket">
+                <property name="spacing">
+                 <number>4</number>
+                </property>
+                <item>
+                 <widget class="QLabel" name="lbl_sirket">
+                  <property name="tur" stdset="0">
+                   <string notr="true">soluk</string>
+                  </property>
+                  <property name="text">
+                   <string>Şirket *</string>
+                  </property>
+                  <property name="textFormat">
+                   <enum>Qt::PlainText</enum>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QLineEdit" name="sirket" />
+                </item>
+               </layout>
+              </item>
+              <item>
+               <layout class="QHBoxLayout" name="yatay_satir_2" stretch="1,1">
+                <item>
+                 <layout class="QVBoxLayout" name="dikey_konum">
+                  <property name="spacing">
+                   <number>4</number>
+                  </property>
+                  <item>
+                   <widget class="QLabel" name="lbl_konum">
+                    <property name="tur" stdset="0">
+                     <string notr="true">soluk</string>
+                    </property>
+                    <property name="text">
+                     <string>Konum</string>
+                    </property>
+                    <property name="textFormat">
+                     <enum>Qt::PlainText</enum>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLineEdit" name="konum" />
+                  </item>
+                 </layout>
+                </item>
+                <item>
+                 <layout class="QVBoxLayout" name="dikey_model">
+                  <property name="spacing">
+                   <number>4</number>
+                  </property>
+                  <item>
+                   <widget class="QLabel" name="lbl_calisma_modeli">
+                    <property name="tur" stdset="0">
+                     <string notr="true">soluk</string>
+                    </property>
+                    <property name="text">
+                     <string>Çalışma modeli</string>
+                    </property>
+                    <property name="textFormat">
+                     <enum>Qt::PlainText</enum>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QComboBox" name="model" />
+                  </item>
+                 </layout>
+                </item>
+               </layout>
+              </item>
+              <item>
+               <layout class="QHBoxLayout" name="yatay_satir_3" stretch="1,1">
+                <item>
+                 <layout class="QVBoxLayout" name="dikey_seviye">
+                  <property name="spacing">
+                   <number>4</number>
+                  </property>
+                  <item>
+                   <widget class="QLabel" name="lbl_seviye">
+                    <property name="tur" stdset="0">
+                     <string notr="true">soluk</string>
+                    </property>
+                    <property name="text">
+                     <string>Seviye</string>
+                    </property>
+                    <property name="textFormat">
+                     <enum>Qt::PlainText</enum>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QComboBox" name="seviye" />
+                  </item>
+                 </layout>
+                </item>
+                <item>
+                 <layout class="QVBoxLayout" name="dikey_durum">
+                  <property name="spacing">
+                   <number>4</number>
+                  </property>
+                  <item>
+                   <widget class="QLabel" name="lbl_durum">
+                    <property name="tur" stdset="0">
+                     <string notr="true">soluk</string>
+                    </property>
+                    <property name="text">
+                     <string>Durum</string>
+                    </property>
+                    <property name="textFormat">
+                     <enum>Qt::PlainText</enum>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QComboBox" name="durum" />
+                  </item>
+                 </layout>
+                </item>
+               </layout>
+              </item>
+              <item>
+               <layout class="QHBoxLayout" name="yatay_satir_4" stretch="1,1">
+                <item>
+                 <layout class="QVBoxLayout" name="dikey_kaynak">
+                  <property name="spacing">
+                   <number>4</number>
+                  </property>
+                  <item>
+                   <widget class="QLabel" name="lbl_kaynak">
+                    <property name="tur" stdset="0">
+                     <string notr="true">soluk</string>
+                    </property>
+                    <property name="text">
+                     <string>Kaynak</string>
+                    </property>
+                    <property name="textFormat">
+                     <enum>Qt::PlainText</enum>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLineEdit" name="kaynak" />
+                  </item>
+                 </layout>
+                </item>
+                <item>
+                 <layout class="QVBoxLayout" name="dikey_tarih_var">
+                  <property name="spacing">
+                   <number>4</number>
+                  </property>
+                  <item>
+                   <widget class="QCheckBox" name="tarih_var">
+                    <property name="text">
+                     <string>Son başvuru tarihi</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QDateEdit" name="tarih">
+                    <property name="enabled">
+                     <bool>false</bool>
+                    </property>
+                    <property name="calendarPopup">
+                     <bool>true</bool>
+                    </property>
+                    <property name="displayFormat">
+                     <string notr="true">dd.MM.yyyy</string>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </item>
+               </layout>
+              </item>
+              <item>
+               <layout class="QVBoxLayout" name="dikey_url">
+                <property name="spacing">
+                 <number>4</number>
+                </property>
+                <item>
+                 <widget class="QLabel" name="lbl_ilan_baglantisi">
+                  <property name="tur" stdset="0">
+                   <string notr="true">soluk</string>
+                  </property>
+                  <property name="text">
+                   <string>İlan bağlantısı</string>
+                  </property>
+                  <property name="textFormat">
+                   <enum>Qt::PlainText</enum>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QLineEdit" name="url">
+                  <property name="placeholderText">
+                   <string>https://…</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item>
+               <layout class="QVBoxLayout" name="dikey_teknoloji">
+                <property name="spacing">
+                 <number>4</number>
+                </property>
+                <item>
+                 <widget class="QLabel" name="lbl_istenen_teknolojiler">
+                  <property name="tur" stdset="0">
+                   <string notr="true">soluk</string>
+                  </property>
+                  <property name="text">
+                   <string>İstenen teknolojiler</string>
+                  </property>
+                  <property name="textFormat">
+                   <enum>Qt::PlainText</enum>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QLineEdit" name="teknoloji">
+                  <property name="placeholderText">
+                   <string>Virgülle ayır: Python, SQL, Git</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item>
+               <widget class="QLabel" name="lbl_aciklama">
+                <property name="tur" stdset="0">
+                 <string notr="true">soluk</string>
+                </property>
+                <property name="text">
+                 <string>Açıklama</string>
+                </property>
+                <property name="textFormat">
+                 <enum>Qt::PlainText</enum>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QTextEdit" name="aciklama">
+                <property name="minimumSize">
+                 <size>
+                  <width>0</width>
+                  <height>70</height>
+                 </size>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <layout class="QHBoxLayout" name="yatay_btn_kaydet" stretch="2,1">
+                <item>
+                 <widget class="QPushButton" name="btn_kaydet">
+                  <property name="tur" stdset="0">
+                   <string notr="true">ana</string>
+                  </property>
+                  <property name="text">
+                   <string>Kaydet</string>
+                  </property>
+                  <property name="cursor">
+                   <cursorShape>PointingHandCursor</cursorShape>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QPushButton" name="btn_sil">
+                  <property name="tur" stdset="0">
+                   <string notr="true">tehlike</string>
+                  </property>
+                  <property name="text">
+                   <string>İlanı Sil</string>
+                  </property>
+                  <property name="cursor">
+                   <cursorShape>PointingHandCursor</cursorShape>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item>
+               <layout class="QHBoxLayout" name="yatay_btn_ac">
+                <item>
+                 <widget class="QPushButton" name="btn_ac">
+                  <property name="text">
+                   <string>Bağlantıyı Aç</string>
+                  </property>
+                  <property name="cursor">
+                   <cursorShape>PointingHandCursor</cursorShape>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QPushButton" name="btn_takip">
+                  <property name="text">
+                   <string>Başvuruyu Takip Et</string>
+                  </property>
+                  <property name="cursor">
+                   <cursorShape>PointingHandCursor</cursorShape>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+             </layout>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+         <widget class="QWidget" name="sayfa_internet">
+          <layout class="QHBoxLayout" name="yatay_kartlar" stretch="3,2">
+           <property name="leftMargin">
+            <number>0</number>
+           </property>
+           <property name="topMargin">
+            <number>0</number>
+           </property>
+           <property name="rightMargin">
+            <number>0</number>
+           </property>
+           <property name="bottomMargin">
+            <number>0</number>
+           </property>
+           <property name="spacing">
+            <number>14</number>
+           </property>
+           <item>
+            <widget class="QFrame" name="kart_sonuc">
+             <property name="tur" stdset="0">
+              <string notr="true">kart</string>
+             </property>
+             <layout class="QVBoxLayout" name="dikey_kart_sonuc">
+              <property name="leftMargin">
+               <number>16</number>
+              </property>
+              <property name="topMargin">
+               <number>14</number>
+              </property>
+              <property name="rightMargin">
+               <number>16</number>
+              </property>
+              <property name="bottomMargin">
+               <number>14</number>
+              </property>
+              <property name="spacing">
+               <number>9</number>
+              </property>
+              <item>
+                 <widget class="QLabel" name="lbl_turkiye_deki_acik">
+                  <property name="tur" stdset="0">
+                   <string notr="true">kartBaslik</string>
+                  </property>
+                  <property name="text">
+                   <string>Türkiye'deki Açık İlanlar</string>
+                  </property>
+                  <property name="textFormat">
+                   <enum>Qt::PlainText</enum>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QLineEdit" name="kelime">
+                  <property name="placeholderText">
+                   <string>Kelime yaz: listede arar, İlanları Getir ile internette de aranır</string>
+                  </property>
+                 </widget>
+                </item>
+              <item>
+               <layout class="QHBoxLayout" name="yatay_kelime" stretch="1,1,1,0">
+                <item>
+                 <widget class="QComboBox" name="i_alan">
+                  <item>
+                   <property name="text">
+                    <string>Tüm alanlar</string>
+                   </property>
+                  </item>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QComboBox" name="i_sehir">
+                  <item>
+                   <property name="text">
+                    <string>Tüm şehirler</string>
+                   </property>
+                  </item>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QComboBox" name="i_model">
+                  <item>
+                   <property name="text">
+                    <string>Tüm modeller</string>
+                   </property>
+                  </item>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QPushButton" name="btn_getir">
+                  <property name="tur" stdset="0">
+                   <string notr="true">ana</string>
+                  </property>
+                  <property name="text">
+                   <string>İlanları Getir</string>
+                  </property>
+                  <property name="cursor">
+                   <cursorShape>PointingHandCursor</cursorShape>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item>
+               <layout class="QHBoxLayout" name="yatay_k_sirket">
+                <item>
+                 <widget class="QLabel" name="lbl_kaynaklar">
+                  <property name="tur" stdset="0">
+                   <string notr="true">soluk</string>
+                  </property>
+                  <property name="text">
+                   <string>Kaynaklar:</string>
+                  </property>
+                  <property name="textFormat">
+                   <enum>Qt::PlainText</enum>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QCheckBox" name="k_sirket">
+                  <property name="text">
+                   <string>Şirket Kariyer Sayfaları</string>
+                  </property>
+                  <property name="checked">
+                   <bool>true</bool>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QCheckBox" name="k_jooble">
+                  <property name="text">
+                   <string>Jooble</string>
+                  </property>
+                  <property name="checked">
+                   <bool>true</bool>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QCheckBox" name="k_careerjet">
+                  <property name="text">
+                   <string>Careerjet</string>
+                  </property>
+                  <property name="checked">
+                   <bool>true</bool>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QCheckBox" name="k_uzaktan">
+                  <property name="text">
+                   <string>Uzaktan (yurt dışı)</string>
+                  </property>
+                  <property name="checked">
+                   <bool>true</bool>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QCheckBox" name="k_jsearch">
+                  <property name="text">
+                   <string>JSearch</string>
+                  </property>
+                  <property name="checked">
+                   <bool>true</bool>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <spacer name="bosluk_3">
+                  <property name="orientation">
+                   <enum>Qt::Horizontal</enum>
+                  </property>
+                  <property name="sizeHint" stdset="0">
+                   <size>
+                    <width>40</width>
+                    <height>20</height>
+                   </size>
+                  </property>
+                 </spacer>
+                </item>
+               </layout>
+              </item>
+              <item>
+               <widget class="Tablo" name="i_tablo">
+                <property name="minimumSize">
+                 <size>
+                  <width>0</width>
+                  <height>260</height>
+                 </size>
+                </property>
+                <column>
+                 <property name="text">
+                  <string>Şirket</string>
+                 </property>
+                </column>
+                <column>
+                 <property name="text">
+                  <string>Pozisyon</string>
+                 </property>
+                </column>
+                <column>
+                 <property name="text">
+                  <string>Konum</string>
+                 </property>
+                </column>
+                <column>
+                 <property name="text">
+                  <string>Kaynak</string>
+                 </property>
+                </column>
+                <column>
+                 <property name="text">
+                  <string>Uyum</string>
+                 </property>
+                </column>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="bilgi">
+                <property name="tur" stdset="0">
+                 <string notr="true">soluk</string>
+                </property>
+                <property name="text">
+                 <string />
+                </property>
+                <property name="textFormat">
+                 <enum>Qt::PlainText</enum>
+                </property>
+                <property name="wordWrap">
+                 <bool>true</bool>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <layout class="QHBoxLayout" name="yatay_btn_kariyer">
+                <item>
+                 <widget class="QLabel" name="lbl_ayni_aramayi_sitede">
+                  <property name="tur" stdset="0">
+                   <string notr="true">soluk</string>
+                  </property>
+                  <property name="text">
+                   <string>Aynı aramayı sitede aç:</string>
+                  </property>
+                  <property name="textFormat">
+                   <enum>Qt::PlainText</enum>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QPushButton" name="btn_kariyer">
+                  <property name="text">
+                   <string>Kariyer.net</string>
+                  </property>
+                  <property name="cursor">
+                   <cursorShape>PointingHandCursor</cursorShape>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QPushButton" name="btn_linkedin">
+                  <property name="text">
+                   <string>LinkedIn</string>
+                  </property>
+                  <property name="cursor">
+                   <cursorShape>PointingHandCursor</cursorShape>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QPushButton" name="btn_indeed">
+                  <property name="text">
+                   <string>Indeed</string>
+                  </property>
+                  <property name="cursor">
+                   <cursorShape>PointingHandCursor</cursorShape>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <spacer name="bosluk_4">
+                  <property name="orientation">
+                   <enum>Qt::Horizontal</enum>
+                  </property>
+                  <property name="sizeHint" stdset="0">
+                   <size>
+                    <width>40</width>
+                    <height>20</height>
+                   </size>
+                  </property>
+                 </spacer>
+                </item>
+               </layout>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item>
+            <widget class="QFrame" name="kart_detay">
+             <property name="tur" stdset="0">
+              <string notr="true">kart</string>
+             </property>
+             <layout class="QVBoxLayout" name="dikey_kart_detay">
+              <property name="leftMargin">
+               <number>16</number>
+              </property>
+              <property name="topMargin">
+               <number>14</number>
+              </property>
+              <property name="rightMargin">
+               <number>16</number>
+              </property>
+              <property name="bottomMargin">
+               <number>14</number>
+              </property>
+              <property name="spacing">
+               <number>9</number>
+              </property>
+              <item>
+                 <widget class="QLabel" name="lbl_ilan_ayrintisi">
+                  <property name="tur" stdset="0">
+                   <string notr="true">kartBaslik</string>
+                  </property>
+                  <property name="text">
+                   <string>İlan Ayrıntısı</string>
+                  </property>
+                  <property name="textFormat">
+                   <enum>Qt::PlainText</enum>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+               <widget class="QLabel" name="ozet">
+                <property name="tur" stdset="0">
+                 <string notr="true">kartBaslik</string>
+                </property>
+                <property name="text">
+                 <string>Listeden bir ilan seç.</string>
+                </property>
+                <property name="textFormat">
+                 <enum>Qt::PlainText</enum>
+                </property>
+                <property name="wordWrap">
+                 <bool>true</bool>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="beceri">
+                <property name="tur" stdset="0">
+                 <string notr="true">soluk</string>
+                </property>
+                <property name="text">
+                 <string />
+                </property>
+                <property name="textFormat">
+                 <enum>Qt::PlainText</enum>
+                </property>
+                <property name="wordWrap">
+                 <bool>true</bool>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QTextEdit" name="i_aciklama">
+                <property name="readOnly">
+                 <bool>true</bool>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <layout class="QHBoxLayout" name="yatay_btn_listeye" stretch="1,1">
+                <item>
+                 <widget class="QPushButton" name="btn_listeye">
+                  <property name="tur" stdset="0">
+                   <string notr="true">ana</string>
+                  </property>
+                  <property name="text">
+                   <string>Seçilenleri Listeme Kaydet</string>
+                  </property>
+                  <property name="cursor">
+                   <cursorShape>PointingHandCursor</cursorShape>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QPushButton" name="btn_tarayici">
+                  <property name="text">
+                   <string>Tarayıcıda Aç</string>
+                  </property>
+                  <property name="cursor">
+                   <cursorShape>PointingHandCursor</cursorShape>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+             </layout>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>Tablo</class>
+   <extends>QTableWidget</extends>
+   <header>widgets</header>
+  </customwidget>
+ </customwidgets>
+ <resources />
+ <connections />
+</ui>
