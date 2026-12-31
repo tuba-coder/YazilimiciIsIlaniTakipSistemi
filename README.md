@@ -36,7 +36,7 @@ Bu proje, Kütahya Dumlupınar Üniversitesi Yazılım Mühendisliği bölümü 
 ## Proje Yapısı
 
 ```text
-is_ilan_takip_v10/
+YazilimiciIsIlaniTakipSistemi/
 │
 ├── arayuz/
 │   ├── ana_panel.ui
@@ -53,9 +53,6 @@ is_ilan_takip_v10/
 ├── database.py
 ├── main.py
 ├── models.py
-├── ornek_veri.py
-├── cizim.py
-├── theme.py
 ├── widgets.py
 ├── sayfa_ana.py
 ├── sayfa_beceri.py
@@ -73,10 +70,7 @@ is_ilan_takip_v10/
 - `api_client.py`: İlan kaynaklarına istek gönderme, sonuçları işleme ve ilanları çekme
 - `database.py`: MongoDB bağlantısı ve veri tabanı işlemleri
 - `models.py`: İlan ve başvuru modelleri, beceri uyumu ve veri işlemleri
-- `widgets.py`: Arayüz bileşenleri ve yardımcı fonksiyonlar
-- `theme.py`: Uygulamanın tema ve stil düzenlemeleri
-- `cizim.py`: Özel ikonlar ve grafiksel çizimler
-- `ornek_veri.py`: Deneme ve sunum amacıyla örnek kayıt ekleme ve silme
+- `widgets.py`: Tema, özel ikon ve çizimler, arayüz bileşenleri
 - `sayfa_ana.py`: Ana panel ekranı
 - `sayfa_ilanlar.py`: İlan yönetimi ve internetten ilan arama ekranı
 - `sayfa_takip.py`: Başvuru takip ekranı
@@ -96,8 +90,8 @@ is_ilan_takip_v10/
 ### 1. Projeyi indirme
 
 ```bash
-git clone <repository-url>
-cd is_ilan_takip_v10
+git clone https://github.com/tuba-coder/YazilimiciIsIlaniTakipSistemi.git
+cd YazilimiciIsIlaniTakipSistemi
 ```
 
 ### 2. Sanal ortam oluşturma
@@ -152,13 +146,18 @@ python main.py
 | Jooble | Gerekli | İş ilanlarını API üzerinden arar |
 | Careerjet | Gerekli | İş ilanlarını API üzerinden arar |
 | JSearch | Gerekli | Farklı iş ilanı kaynaklarından sonuçlar getirir |
-| Şirket kariyer sayfaları | Gerekmez | Lever, Ashby ve Greenhouse altyapılarını kullanan kariyer sayfalarından ilanları alır |
+| Şirket kariyer sayfaları | Gerekmez | Lever, Ashby, Greenhouse, Workable ve SmartRecruiters altyapılarını kullanan kariyer sayfalarından ilanları alır |
+| Himalayas ve Jobicy | Gerekmez | Türkiye'den başvurulabilen yurt dışı uzaktan ilanları getirir |
 
 API anahtarları kaynakların kendi platformlarından alınır.
 
 - Jooble: https://jooble.org/api/about
 - Careerjet: https://www.careerjet.com/partners/api
-- JSearch: https://www.openwebninja.com/api/jsearch
+- JSearch: https://www.openwebninja.com/api/jsearch veya https://rapidapi.com/letscrape-6bRBa3QguO5/api/jsearch
+
+Careerjet için Ayarlar ekranına, yayıncı hesabında kayıtlı site adresi de yazılır.
+
+Uzaktan ilanlar istenmiyorsa **Uzaktan (yurt dışı)** kutusu kapatılabilir. Kaynaklar: [Himalayas](https://himalayas.app), [Jobicy](https://jobicy.com)
 
 İlan sayısı kaynakların erişilebilirliğine, API anahtarlarına, kullanım kotalarına ve arama sonuçlarına göre değişebilir.
 
@@ -181,7 +180,7 @@ Veri tabanında kullanılan koleksiyonlar:
 | `basvuru_gecmisi` | Başvuru durum değişiklikleri |
 | `beceriler` | Kullanıcının kişisel becerileri |
 | `hatirlatmalar` | Başvuru ve mülakat hatırlatmaları |
-| `api_onbellek` | İnternetten çekilen ilanların önbellek kayıtları |
+| `ilan_havuzu` | İnternetten çekilen ilanlar |
 | `cekimler` | Kaynakların son çekilme bilgileri |
 | `ayarlar` | Profil bilgileri, API anahtarları ve kaynak ayarları |
 
