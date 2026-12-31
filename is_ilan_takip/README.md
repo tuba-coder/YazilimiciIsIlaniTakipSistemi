@@ -194,7 +194,3 @@ Veriler MongoDB üzerinde saklandığı için uygulama kapatılıp yeniden açı
 - Anahtarlar yerel MongoDB üzerinde saklanır.
 - `.env` dosyaları, sanal ortamlar ve gereksiz geçici dosyalar `.gitignore` ile Git dışında tutulur.
 - API anahtarlarının GitHub üzerinde paylaşılmaması gerekir.
-
-## Not
-
-Proje geliştirme sürecinde yapay zekâ araçlarından destek alınmıştır. Projenin kodları, arayüzü ve işleyişi geliştirme süreci boyunca düzenlenmiş ve test edilmiştir.
